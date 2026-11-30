@@ -148,7 +148,6 @@ class NullSignalApp:
         self.sleepButton.config(state=tk.DISABLED)
         self.root.update_idletasks()
         self.isRunningBlackout = True
-        self.sleepButton.config(state=tk.DISABLED)
         self.updateProgressText('正在初始化...', 'orange')
         
         executeBlackoutSequence(
