@@ -10,7 +10,7 @@
 
 ## 测试环境
 
-* Windows 11 25H2  
+* Windows 11 26H2  
 * Python 3.14.5  
 
 ## 许可证
