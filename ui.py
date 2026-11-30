@@ -74,8 +74,8 @@ class NullSignalApp:
 
     def initSystemTray(self):
         enumList = [
-            pystray.MenuItem('触发硬件黑屏(Ctrl+Shift+Alt+A)', self.sleepButton.invoke),
-            pystray.MenuItem('退出程序', self.quitApp)
+            pystray.MenuItem('触发硬件黑屏(Ctrl+Shift+Alt+A)', lambda icon, item: self.root.after(0, self.sleepButton.invoke)),
+            pystray.MenuItem('退出程序', lambda icon, item: self.quitApp())
         ]
         self.systemTray = SystemTray(self.root, self.iconPath, self.fullName, enumList)
 
