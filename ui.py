@@ -11,8 +11,8 @@ import tkinter as tk
 from tkinter import ttk
 from tkinter import messagebox
 import pystray
-import keyboard
 
+from systemhotkey import *
 from buildtime import buildTime
 from config import getIconPath
 from win32utils import verifyDriverFiles, executeBlackoutSequence
@@ -58,7 +58,10 @@ class NullSignalApp:
             self.root.withdraw()
 
         # 注册快捷键
-        keyboard.add_hotkey('ctrl+shift+alt+a', lambda: self.root.after(0, self.sleepButton.invoke))
+        self.hotkey = SystemHotkey(onTrigger=lambda: self.root.after(0, self.sleepButton.invoke))
+        registered = self.hotkey.start(modifiers=MOD_CONTROL | MOD_SHIFT | MOD_ALT | MOD_NOREPEAT, vk=VK_A)
+        if not registered:
+            messagebox.showerror('快捷键注册失败', f'快捷键 Ctrl+Shift+Alt+A 注册失败（错误码: {self.hotkey.lastError}）')
 
     def setupWindowIcon(self):
         '''设置 Tkinter 窗口和任务栏图标'''
@@ -80,6 +83,7 @@ class NullSignalApp:
         self.systemTray = SystemTray(self.root, self.iconPath, self.fullName, enumList)
 
     def quitApp(self):
+        self.hotkey.stop()
         if self.systemTray is not None:
             self.systemTray.stopSystemTray()
         self.root.after(0, self.root.destroy)
